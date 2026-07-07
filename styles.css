@@ -1,0 +1,253 @@
+/* ===== ESTILOS COMPLETOS ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+  background: #121212;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 1fr 90px;
+  height: 100vh;
+  gap: 8px;
+  padding: 8px;
+  background: #121212;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: #000;
+  border-radius: 12px;
+  padding: 20px 16px;
+  grid-row: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1DB954;
+}
+.logo i {
+  font-size: 1.8rem;
+}
+
+.main-nav ul, .playlists ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.main-nav ul li, .playlists ul li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #b3b3b3;
+  cursor: pointer;
+  transition: 0.2s;
+  padding: 4px 0;
+}
+.main-nav ul li.active, .main-nav ul li:hover,
+.playlists ul li:hover {
+  color: #fff;
+}
+.main-nav ul li i, .playlists ul li i {
+  width: 20px;
+}
+.playlists h4 {
+  color: #b3b3b3;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  grid-row: 1 / 2;
+}
+
+.main-content header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.playlist-card {
+  background: #282828;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.playlist-card:hover {
+  background: #3e3e3e;
+}
+.playlist-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  background: #1e1e1e;
+}
+.playlist-card p {
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* PLAYER */
+.player {
+  grid-column: 1 / -1;
+  background: #181818;
+  border-radius: 12px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #282828;
+}
+
+.player-info {
+  min-width: 150px;
+}
+.player-info .track-name {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.player-info .artist-name {
+  font-size: 0.8rem;
+  color: #b3b3b3;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.player-controls button {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.player-controls button:hover {
+  color: #fff;
+}
+#play-pause {
+  font-size: 1.8rem;
+  color: #fff;
+}
+#play-pause:hover {
+  transform: scale(1.05);
+}
+
+.player-progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+}
+.player-progress span {
+  font-size: 0.75rem;
+  color: #b3b3b3;
+}
+#progress-bar {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  background: #535353;
+  border-radius: 2px;
+  outline: none;
+}
+#progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1DB954;
+  cursor: pointer;
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+}
+.player-volume i {
+  color: #b3b3b3;
+}
+#volume-control {
+  width: 80px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: #535353;
+  border-radius: 2px;
+  outline: none;
+}
+#volume-control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1DB954;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #535353;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6e6e6e;
+}
